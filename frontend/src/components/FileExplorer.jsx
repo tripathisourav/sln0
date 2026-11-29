@@ -93,15 +93,32 @@ export default function FileExplorer({ agentBase, activeFile, onFileSelect, refr
 
   const fetchFiles = useCallback(async () => {
     if (!agentBase) return
-    setLoading(true)
-    setError(null)
     try {
-      const res = await fetch(`${agentBase}/list-files`)
-      const data = await res.json()
-      setFiles(data.files || [])
-      setTree(buildTree(data.files || []))
-    } catch (err) {
-      setError('Failed to load files')
+      const retryDelays = [500, 1000, 2000, 4000, 4000, 4000]
+      let lastError
+
+      for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+        try {
+          const res = await fetch(`${agentBase}/list-files`)
+          if (!res.ok) throw new Error(`Agent returned HTTP ${res.status}`)
+
+          const data = await res.json()
+          if (!Array.isArray(data.files)) {
+            throw new Error(data.message || 'Invalid file list response')
+          }
+
+          setFiles(data.files)
+          setTree(buildTree(data.files))
+          setError(null)
+          return
+        } catch (err) {
+          lastError = err
+          if (attempt === retryDelays.length) break
+          await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]))
+        }
+      }
+
+      setError(`Failed to load files: ${lastError.message}`)
     } finally {
       setLoading(false)
     }
@@ -119,7 +136,7 @@ export default function FileExplorer({ agentBase, activeFile, onFileSelect, refr
         <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#475569' }}>
           Explorer
         </span>
-        <button onClick={fetchFiles} className="p-1 rounded transition-colors cursor-pointer"
+        <button onClick={() => { setLoading(true); setError(null); fetchFiles() }} className="p-1 rounded transition-colors cursor-pointer"
           style={{ color: '#475569' }}
           onMouseEnter={e => e.currentTarget.style.color = '#22d3ee'}
           onMouseLeave={e => e.currentTarget.style.color = '#475569'}

@@ -24,7 +24,7 @@ export default function App() {
   const dragStartH = useRef(0)
 
   const handleSandboxCreated = useCallback((data) => {
-    const agentBase = `http://${data.sandboxId}.agent.127.0.0.1.nip.io`
+    const agentBase = `/sandbox-agent/${data.sandboxId}`
     setSandbox({ sandboxId: data.sandboxId, previewUrl: data.previewUrl, agentBase })
     setStatus('ready')
   }, [])
