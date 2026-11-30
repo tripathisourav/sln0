@@ -1,3 +1,6 @@
 
 controller.tar
 kind-config.yaml
+secrets.yml
+rendered.yaml
+test-rendered.yaml
