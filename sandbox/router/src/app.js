@@ -3,6 +3,7 @@ import morgan from 'morgan';
 import { createProxyMiddleware } from "http-proxy-middleware"
 import http from 'http';
 import {createProxyServer} from "httpxy"
+import { refreshTTL } from './config/redis.js';
 
 const app = express();
 app.use(morgan('combined'));
@@ -55,7 +56,7 @@ wsProxy.on('error', (err, req, socket) => {
 });
 
 
-app.use((req, res, next) => {
+app.use(async (req, res, next) => {
     const host = req.headers.host;
     const sandboxId = host.split('.')[ 0 ]; // Extract sandboxId from subdomain
 
@@ -63,6 +64,8 @@ app.use((req, res, next) => {
      * pod1.preview.localhost
      * pod1.agent.localhost
      */
+
+    await refreshTTL(sandboxId);
 
     if (host.split('.')[ 1 ] === 'agent') {
         return getAgentProxy(sandboxId)(req, res, next);
