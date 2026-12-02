@@ -49,11 +49,11 @@ router.post("/start", authMiddleware, async (req, res) => {
     return res.status(201).json({
         message: 'Sandbox environment created successfully',
         sandboxId,
-        previewUrl: `http://${sandboxId}.preview.localhost`
+        previewUrl: `http://${sandboxId}.preview.127.0.0.1.nip.io`
     })
 })
 
-router.get("/projects", authMiddleware, async (req, res) => {
+router.get("/project", authMiddleware, async (req, res) => {
     const projects = await Project.find({ user: req.user.id });
 
     return res.status(200).json({

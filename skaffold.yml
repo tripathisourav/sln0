@@ -39,20 +39,33 @@ build:
     docker:
       dockerfile: dockerfile
 
+  
+  - image: sync-agent
+    context: sandbox/sync-agent
+    docker:
+      dockerfile: dockerfile
+
+
   - image: router
     context: sandbox/router
     docker:
       dockerfile: dockerfile
+
+
 
   - image: sandbox
     context: sandbox/server
     docker:
       dockerfile: dockerfile
 
+
+
   - image: template
     context: sandbox/template
     docker:
       dockerfile: dockerfile
+
+
 
 manifests:
   rawYaml:

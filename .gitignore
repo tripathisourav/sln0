@@ -4,3 +4,4 @@ kind-config.yaml
 secrets.yml
 rendered.yaml
 test-rendered.yaml
+sln0_accessKeys.csv
