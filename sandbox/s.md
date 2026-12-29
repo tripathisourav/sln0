@@ -9,3 +9,6 @@ logs - kubectl logs deployment/sandbox-deployment -f
 delete cluster - kubectl delete -f ./k8s
 
 skaffold dev -v debug
+
+aws path $env:Path += ";C:\Program Files\Amazon\AWSCLIV2"
+
