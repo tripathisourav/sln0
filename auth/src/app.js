@@ -30,7 +30,6 @@ passport.use(new GoogleStrategy({
 }));
 
 
-// app.set('trust proxy', 1);
 app.get("/_status/healthz", (req, res) => {
     res.status(200).json({ status: 'ok' });
 });

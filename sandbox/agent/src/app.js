@@ -5,7 +5,6 @@ import path from 'path'
 import { Server } from "socket.io";
 import http from 'http';
 import pty from 'node-pty';
-import os from 'os';
 import cors from "cors"
 
 
@@ -90,7 +89,7 @@ io.on("connection", (socket) => {
  * }
  */
 const listFiles = async (dir, baseDir) => {
-    const entries = await fs.promises.readdir(dir, { withFileTypes: true });
+    const entries = await fs.promises.readdir(dir, { withFileTypes: true }); // {name, isDir, isFile}
     const files = [];
 
     for (const entry of entries) {
@@ -186,7 +185,7 @@ app.get("/read-files", async (req, res) => {
     }));
 
     res.status(200).json({
-        message: 'Elements in working directory',
+        // message: 'Elements in working directory',
         message: 'File contents',
         files: results,
     });
