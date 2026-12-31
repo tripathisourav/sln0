@@ -114,9 +114,10 @@ export default function AiChat({ sandboxId, onFilesChanged }) {
 
     try {
       // Use fetch with SSE manually
-      const response = await fetch('/api/ai/invoke', {
+      const response = await fetch('http://localhost/api/ai/invoke', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ message: text, projectId: sandboxId })
       })
 

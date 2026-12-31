@@ -1,5 +1,6 @@
 import express from 'express';
 import morgan from 'morgan';
+import cors from 'cors';
 import { createProxyMiddleware } from "http-proxy-middleware"
 import http from 'http';
 import {createProxyServer} from "httpxy"
@@ -7,6 +8,10 @@ import { refreshTTL } from './config/redis.js';
 
 const app = express();
 app.use(morgan('combined'));
+app.use(cors({
+    origin: ['http://localhost:5173', 'http://localhost'],
+    credentials: true
+}));
 
 app.get('/api/status/healthz', (req, res) => {
     res.status(200).json({ status: 'ok' });

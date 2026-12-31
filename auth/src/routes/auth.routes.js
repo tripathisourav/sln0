@@ -40,8 +40,13 @@ router.get('/google/callback', passport.authenticate('google', {
         // Generate JWT token
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
-        // Set token in cookie
-        res.cookie('token', token, { httpOnly: true });
+        // Set token in cookie - cross-origin compatible for localhost
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: false,        // false for localhost HTTP
+            sameSite: 'lax',      // works for cross-port localhost
+            maxAge: 3600000       // 1 hour
+        });
         res.redirect('http://localhost:5173'); // Redirect to your frontend after successful login
     } catch (err) {
         console.error('Error during Google authentication:', err);
